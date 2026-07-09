@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Eco Barrio - Registro y Diagnóstico</title>
+    <!-- Fuentes modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: #f0f7f4;
+            color: #2d3748;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 580px;
+            padding: 30px 25px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(46, 125, 50, 0.08);
+            border-top: 10px solid #2e7d32;
+            margin: 15px 0;
+            transition: all 0.5s ease;
+        }
+
+        /* SECCIÓN INFORMATIVA (ECO BARRIO) */
+        .eco-info-section {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 5px solid #2e7d32;
+        }
+
+        .eco-info-section h2 {
+            color: #1b5e20;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .eco-info-section p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #374151;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        /* Ilustración animada del planeta */
+        .illustration-container {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .planet-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #81c784;
+            border-radius: 50%;
+            position: relative;
+            box-shadow: inset -10px -10px 0 rgba(0,0,0,0.1);
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .planet-icon::before {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 15px;
+            background-color: #4caf50;
+            border-radius: 20px;
+            top: 15px;
+            left: 10px;
+        }
+
+        .planet-icon::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 10px;
+            background-color: #4caf50;
+            border-radius: 20px;
+            bottom: 15px;
+            right: 12px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            border-bottom: 1px dashed #c8e6c9;
+            padding-bottom: 15px;
+        }
+
+        .header h1 {
+            color: #2e7d32;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .header p {
+            font-size: 15px;
+            color: #4b5563;
+            font-weight: 500;
+        }
+
+        .credits {
+            font-size: 13px;
+            color: #1b5e20;
+            margin-top: 8px;
+            font-style: italic;
+            font-weight: 600;
+            background-color: #e8f5e9;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        /* FORMULARIO */
+        .section-title {
+            font-size: 14px;
+            color: #2e7d32;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 6px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 13.5px;
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #334155;
+            outline: none;
+            background-color: #f8fafc;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            border-color: #2e7d32;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 95px;
+        }
+
+        /* BOTÓN Y SU ANIMACIÓN DE CARGA */
+        .btn-submit {
+            width: 100%;
+            background-color: #2e7d32;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 20px;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #1b5e20;
+        }
+
+        .btn-submit:disabled {
+            background-color: #a5d6a7;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Spinner de carga */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* PANTALLA DE ÉXITO FINAL */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Checkmark animado con CSS */
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #e8f5e9;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            border: 3px solid #2e7d32;
+        }
+
+        .success-icon::after {
+            content: '';
+            width: 20px;
+            height: 35px;
+            border: solid #2e7d32;
+            border-width: 0 5px 5px 0;
+            transform: rotate(45deg);
+            margin-bottom: 5px;
+        }
+
+        .success-screen h2 {
+            color: #1b5e20;
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .success-screen p {
+            color: #4b5563;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn-back {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 2px solid #2e7d32;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-back:hover {
+            background-color: #2e7d32;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+
+    <!-- CONTENIDO DEL FORMULARIO (Se ocultará al enviar) -->
+    <div id="formContent">
+        <!-- RESUMEN INFORMATIVO -->
+        <div class="eco-info-section">
+            <h2>🌱 ¿Qué es el Plan Eco Barrio?</h2>
+            <p>
+                Es una iniciativa comunitaria diseñada para transformar nuestras calles en espacios más limpios, saludables y sostenibles. Nuestro objetivo es escuchar a los vecinos, identificar las necesidades reales de cada zona y activar soluciones colectivas como jornadas de reforestación, talleres de reciclaje y optimización de recursos.
+            </p>
+            <p>
+                <strong>Tu privacidad es nuestra prioridad:</strong> La información recolectada se utilizará exclusivamente para mapear las problemáticas locales y coordinar las ayudas de manera segura. ¡Tu voz es el motor del cambio!
+            </p>
+            
+            <div class="illustration-container">
+                <div class="planet-icon" title="Cuidemos el planeta"></div>
+            </div>
+        </div>
+
+        <!-- ENCABEZADO Y CRÉDITOS -->
+        <div class="header">
+            <h1>Plan Eco Barrio</h1>
+            <p>Formulario de Diagnóstico Comunitario</p>
+            <div class="credits">Por: Dalny Fuentes y Juan José Escudero</div>
+        </div>
+
+        <form id="ecoForm">
+            <!-- SECCIÓN 1 -->
+            <div class="section-title">1. Datos Personales y Contacto</div>
+            <div class="form-group">
+                <label for="nombre">Nombre Completo</label>
+                <input type="text" id="nombre" placeholder="Ej. Carlos Mendoza" required>
+            </div>
+            <div class="form-group">
+                <label for="telefono">Número de Teléfono / WhatsApp</label>
+                <input type="tel" id="telefono" placeholder="Ej. 300 123 4567" required>
+            </div>
+
+            <!-- SECCIÓN 2 -->
+            <div class="section-title">2. Ubicación del Sector</div>
+            <div class="form-group">
+                <label for="barrio">¿A qué barrio perteneces?</label>
+                <input type="text" id="barrio" placeholder="Escribe el nombre de tu barrio" required>
+            </div>
+            <div class="form-group">
+                <label for="direccion">Dirección exacta de tu residencia</label>
+                <input type="text" id="direccion" placeholder="Ej. Calle 12 # 15-20" required>
+            </div>
+
+            <!-- SECCIÓN 3 -->
+            <div class="section-title">3. Necesidades y Sugerencias</div>
+            <div class="form-group">
+                <label for="necesidad_principal">¿Cuál es la principal problemática ambiental de tu sector?</label>
+                <select id="necesidad_principal" required>
+                    <option value="" disabled selected>Selecciona la opción más urgente...</option>
+                    <option value="basuras">Manejo inadecuado y acumulación de basuras</option>
+                    <option value="arboles">Falta de árboles, parques o zonas verdes</option>
+                    <option value="alcantarillado">Problemas con aguas negras o alcantarillado</option>
+                    <option value="reciclaje">Falta de cultura de reciclaje en la comunidad</option>
+                    <option value="otro">Otro problema urgente</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="sugerencias">Cuéntanos tus sugerencias o qué ayuda específica se necesita</label>
+                <textarea id="sugerencias" placeholder="Describe aquí las ideas que tienes para mejorar el sector..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="rol">¿Cómo te gustaría colaborar con nosotros?</label>
+                <select id="rol" required>
+                    <option value="" disabled selected>Selecciona una opción...</option>
+                    <option value="lider">Quiero ser líder voluntario en mi calle</option>
+                    <option value="asistente">Quiero asistir a las actividades y talleres</option>
+                    <option value="beneficiario">Por ahora solo reporto la necesidad de mi barrio</option>
+                </select>
+            </div>
+
+            <!-- Botón Enviar con Spinner -->
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <div class="spinner" id="btnSpinner"></div>
+                <span id="btnText">Enviar Registro Comunitario</span>
+            </button>
+        </form>
+    </div>
+
+    <!-- PANTALLA DE GRACIAS (Se activa con JS) -->
+    <div class="success-screen" id="successScreen">
+        <div class="success-icon"></div>
+        <h2>¡Muchas gracias por colaborar!</h2>
+        <p>Tus datos, ideas y sugerencias han sido registrados correctamente en el <strong>Plan Eco Barrio</strong>. Juntos lograremos un entorno más limpio y sostenible para nuestra comunidad.</p>
+        <button class="btn-back" onclick="resetearVista()">Registrar otra respuesta</button>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById('ecoForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const submitBtn = document.getElementById('submitBtn');
+        const btnSpinner = document.getElementById('btnSpinner');
+        const btnText = document.getElementById('btnText');
+        const formContent = document.getElementById('formContent');
+        const successScreen = document.getElementById('successScreen');
+
+        // 1. Activar animación de carga en el botón
+        submitBtn.disabled = true;
+        btnSpinner.style.display = 'block';
+        btnText.innerText = 'Enviando...';
+
+        // Simular un tiempo de carga de 2 segundos para que se aprecie la animación
+        setTimeout(() => {
+            // 2. Ocultar el formulario con suavidad
+            formContent.style.display = 'none';
+            
+            // 3. Mostrar la pantalla de agradecimiento profesional
+            successScreen.style.display = 'block';
+            
+            // Subir la pantalla automáticamente al inicio
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }, 2000);
+    });
+
+    // Función para volver al formulario si necesitan registrar a otra persona
+    function resetearVista() {
+        document.getElementById('ecoForm').reset();
+        document.getElementById('formContent').style.display = 'block';
+        document.getElementById('successScreen').style.display = 'none';
+        
+        // Resetear estado del botón original
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = false;
+        document.getElementById('btnSpinner').style.display = 'none';
+        document.getElementById('btnText').innerText = 'Enviar Registro Comunitario';
+    }
+</script>
+
+</body>
+</html>
